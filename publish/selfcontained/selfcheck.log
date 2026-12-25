@@ -1,0 +1,19 @@
+SELFCHECK START
+PASS  主题可应用：专业科技
+PASS  主题可应用：极简白
+PASS  主题可应用：杂志编辑
+PASS  主题可应用：晨报版
+PASS  主题可应用：夜刊版
+PASS  主题可应用：手绘涂鸦
+THEMES DONE
+TMP F:\Agent\deepseek harness\工作区\jichuan\publish\selfcontained\selfcheck-tmp
+SERVER PORT 7173
+DOWNLOAD START
+DOWNLOAD END Completed downloaded=2097152 segments=8
+PASS  HTTP 多线程下载完成
+PASS  下载文件哈希一致
+PASS  分段确实为多段
+PASS  任务持久化往返（名称/进度/状态）
+PASS  暂停时已保存续传边车
+PASS  端到端恢复：任务与进度回填
+SELFCHECK DONE 0

@@ -1,0 +1,5 @@
+publish/**/*.exe filter=lfs diff=lfs merge=lfs -text
+publish/**/*.dll filter=lfs diff=lfs merge=lfs -text
+publish/**/*.gz filter=lfs diff=lfs merge=lfs -text
+publish/**/*.pdb filter=lfs diff=lfs merge=lfs -text
+publish/**/*.bin filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,9 @@
+startup begin, theme=ProfessionalTech
+download service ok
+MW ctor begin
+MW sized 1280x800 workarea=1707x912
+MW InitializeComponent done
+MW ctor end
+MW Loaded
+DIAG win=1280x800 home=1048x730 statsCard=1008 dpi=1.50
+window shown

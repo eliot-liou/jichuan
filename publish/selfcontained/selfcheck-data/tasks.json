@@ -1,0 +1,14 @@
+[
+  {
+    "Kind": "Http",
+    "Url": "http://127.0.0.1:7183/resume.bin",
+    "SaveDir": "F:\\Agent\\deepseek harness\\\u5DE5\u4F5C\u533A\\jichuan\\publish\\selfcontained\\selfcheck-tmp2",
+    "Name": "resume-check.bin",
+    "Threads": 8,
+    "Headers": {},
+    "TotalBytes": 2097152,
+    "Downloaded": 786432,
+    "StatusText": "\u5DF2\u6682\u505C",
+    "TorrentBase64": null
+  }
+]

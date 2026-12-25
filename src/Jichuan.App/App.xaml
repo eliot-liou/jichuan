@@ -1,0 +1,13 @@
+<Application x:Class="Jichuan.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Application.Resources>
+      <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries>
+          <ResourceDictionary Source="Theme/Styles.xaml" />
+        </ResourceDictionary.MergedDictionaries>
+        <converters:StatusToVisibilityConverter x:Key="StatusToVis"
+            xmlns:converters="clr-namespace:Jichuan.App.Converters" />
+      </ResourceDictionary>
+  </Application.Resources>
+</Application>

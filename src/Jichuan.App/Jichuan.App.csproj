@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net7.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>妙妙小工具</AssemblyName>
+    <RootNamespace>Jichuan.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Jichuan.Core\Jichuan.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 视频下载引擎（内嵌，首次使用时释放到 %APPDATA%\Jichuan\tools；ffmpeg 为 gzip 存储） -->
+    <EmbeddedResource Include="Assets\yt-dlp.exe" />
+    <EmbeddedResource Include="Assets\ffmpeg.exe.gz" />
+  </ItemGroup>
+</Project>

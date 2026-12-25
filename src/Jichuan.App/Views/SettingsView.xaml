@@ -1,0 +1,152 @@
+<UserControl x:Class="Jichuan.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:Jichuan.App.Converters"
+             TextElement.Foreground="{DynamicResource Brush.Text}">
+  <UserControl.Resources>
+    <conv:ColorToBrushConverter x:Key="ColorToBrush" />
+    <Style x:Key="ThemeItem" TargetType="ListBoxItem">
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="bd" BorderThickness="2" CornerRadius="8" BorderBrush="Transparent" Margin="0,0,12,12">
+              <ContentPresenter />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource Brush.Primary}" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </UserControl.Resources>
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="20,14,20,20" MaxWidth="1000" HorizontalAlignment="Left">
+      <TextBlock Text="设置" Style="{StaticResource T.Title}" />
+      <TextBlock Text="外观与通用选项。更改立即生效并保存在本机。" Style="{StaticResource T.Caption}" Margin="0,2,0,14" />
+
+      <TextBlock Text="界面风格（默认：专业科技）" FontWeight="SemiBold" Margin="0,0,0,8" />
+      <ListBox x:Name="ThemeList" SelectionChanged="Theme_Changed" ItemContainerStyle="{StaticResource ThemeItem}"
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <ListBox.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel />
+          </ItemsPanelTemplate>
+        </ListBox.ItemsPanel>
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <Border Width="230" Padding="12" Background="{DynamicResource Brush.Surface}"
+                    BorderThickness="1" CornerRadius="{DynamicResource Radius.Card}"
+                    BorderBrush="{DynamicResource Brush.Line}">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <ItemsControl ItemsSource="{Binding Swatches}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <Border Width="44" Height="12" Margin="0,0,4,0" CornerRadius="3"
+                                Background="{Binding Converter={StaticResource ColorToBrush}}" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+                <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" Margin="0,8,0,2" />
+                <TextBlock Text="{Binding Description}" Style="{StaticResource T.Caption}" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <Rectangle Style="{StaticResource HairLine}" Margin="0,8,0,16" />
+
+      <TextBlock Text="常规" FontWeight="SemiBold" Margin="0,0,0,8" />
+      <Grid Margin="0,0,0,10">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="140" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" Text="默认下载目录" VerticalAlignment="Center" />
+        <TextBox Grid.Column="1" x:Name="DirBox" Height="32" />
+        <Button Grid.Column="2" Style="{StaticResource BtnGhost}" Content="浏览…" Margin="8,0,0,0" Click="BrowseDir_Click" />
+      </Grid>
+      <Grid Margin="0,0,0,10">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="140" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" Text="默认线程数（1-64）" VerticalAlignment="Center" />
+        <TextBox Grid.Column="1" x:Name="ThreadsBox" Height="32" Width="120" HorizontalAlignment="Left" />
+      </Grid>
+      <Grid Margin="0,0,0,10">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="140" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" Text="全局限速（MB/s）" VerticalAlignment="Center" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBox x:Name="SpeedBox" Height="32" Width="120" HorizontalAlignment="Left" />
+          <TextBlock Text="填 0 表示不限速；对新任务和下次启动生效" Style="{StaticResource T.Caption}" Margin="10,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+      </Grid>
+      <Grid Margin="0,0,0,4">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="220" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" Text="网盘解析服务（可选）" VerticalAlignment="Center" Margin="0,0,12,0" />
+        <TextBox Grid.Column="1" x:Name="ResolverBox" Height="30" Width="460" HorizontalAlignment="Left" />
+      </Grid>
+      <TextBlock Style="{StaticResource T.Caption}" TextWrapping="Wrap" Margin="220,0,0,10"
+                 Text="填入第三方解析服务 API（POST {url,pwd}，返回 JSON 中包含 dlink/url）；留空则百度分享链接交给本地网盘客户端下载。" />
+      <Grid Margin="0,0,0,4">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="220" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" Text="视频下载代理（可选）" VerticalAlignment="Center" Margin="0,0,12,0" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBox x:Name="ProxyBox" Height="30" Width="240" />
+          <Button Style="{StaticResource BtnGhost}" Content="自动检测" Margin="8,0,0,0" Click="DetectProxy_Click" />
+        </StackPanel>
+      </Grid>
+      <Grid Margin="0,0,0,4">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="220" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" Text="跟随系统代理" VerticalAlignment="Center" Margin="0,0,12,0" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+          <CheckBox x:Name="FollowSystemSwitch" VerticalAlignment="Center" Checked="FollowSystem_Changed" Unchecked="FollowSystem_Changed" />
+          <TextBlock x:Name="FollowSystemHint" Style="{StaticResource T.Caption}" VerticalAlignment="Center" Margin="10,0,0,0" />
+        </StackPanel>
+      </Grid>
+      <TextBlock x:Name="ProxyStatus" Style="{StaticResource T.Caption}" TextWrapping="Wrap" Margin="220,0,0,4"
+                 Text="" />
+      <TextBlock Style="{StaticResource T.Caption}" TextWrapping="Wrap" Margin="220,0,0,10"
+                 Text="视频链接（YouTube/Instagram/Threads/TikTok/X/B站）走视频引擎。勾选「跟随系统代理」后每次下载实时读取 Windows 系统代理（系统开关代理无需重启本程序）；不勾选则使用上面手动填写的地址。B 站可留空直连。检测可用后点下方「保存设置」生效。下载内容仅供个人备份，请遵守平台服务条款。" />
+      <Grid Margin="0,0,0,10">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="220" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" Text="关闭窗口时最小化到托盘" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
+        <ToggleButton Grid.Column="1" x:Name="TraySwitch" Style="{StaticResource Switch}"
+                      HorizontalAlignment="Left" Checked="Tray_Changed" Unchecked="Tray_Changed" />
+      </Grid>
+
+      <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+        <Button Style="{StaticResource BtnPrimary}" Content="保存设置" Click="Save_Click" />
+        <TextBlock x:Name="SavedHint" Text="已保存" Foreground="{DynamicResource Brush.Ok}" VerticalAlignment="Center" Margin="12,0,0,0" Visibility="Collapsed" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

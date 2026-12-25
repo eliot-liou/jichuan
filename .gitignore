@@ -1,0 +1,11 @@
+bin/
+obj/
+publish/
+.nuget-packages/
+.dotnet-home/
+**/accept-work/
+*.iso
+*.bin
+*.exe
+*.dll
+*.nupkg

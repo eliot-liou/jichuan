@@ -1,0 +1,95 @@
+﻿<Window x:Class="Jichuan.App.Views.TransferWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Jichuan.App.Controls"
+        Title="新建本地传输" Width="700" SizeToContent="Height" WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource Brush.Bg}" TextElement.Foreground="{DynamicResource Brush.Text}" TextElement.FontFamily="{DynamicResource Font.UI}"
+        ResizeMode="NoResize" ShowInTaskbar="False">
+  <StackPanel Margin="24,20">
+    <TextBlock Text="新建本地传输" Style="{StaticResource T.Title}" Margin="0,0,0,2" />
+    <TextBlock Text="多文件并行 + 大缓冲流水线；同盘移动走秒级快速路径，跨盘复制后可校验后删除源文件"
+               Style="{StaticResource T.Caption}" Margin="0,0,0,14" />
+
+    <!-- ── 来源 → 目标 两张可点击卡片（Electron .route：1fr 48px 1fr） ── -->
+    <Grid Margin="0,0,0,12">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="48" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <!-- 来源卡片：点击选择文件夹或文件 -->
+      <Border Grid.Column="0" x:Name="SrcCard" Background="{DynamicResource Brush.Surface}"
+              BorderBrush="{DynamicResource Brush.Line}" BorderThickness="1" CornerRadius="8"
+              Padding="16,14" Cursor="Hand" MouseLeftButtonUp="SrcCard_Click">
+        <StackPanel>
+          <TextBlock x:Name="SrcLbl" Text="来源（点击选择文件夹或文件）" FontSize="11" Foreground="{DynamicResource Brush.Muted}" />
+          <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+            <Border x:Name="SrcDrv" Width="26" Height="26" CornerRadius="6" Margin="0,0,8,0"
+                    Background="{DynamicResource Brush.SoftPrimary}">
+              <TextBlock x:Name="SrcDrvText" Text="?" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Brush.PrimaryInk}"
+                         HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <TextBlock x:Name="SrcPath" Text="未选择" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis" MaxWidth="230" ToolTipService.ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+          </StackPanel>
+          <TextBlock x:Name="SrcMeta" Text="" FontSize="12" Foreground="{DynamicResource Brush.Muted}" Margin="0,6,0,0" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
+      <!-- 箭头（Electron .arrow 22×22） -->
+      <Path Grid.Column="1" Data="M4 12h16m0 0-6-6m6 6-6 6" StrokeThickness="1.75"
+            StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+            Stroke="{DynamicResource Brush.Muted}" Width="22" Height="22"
+            HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+      <!-- 目标卡片：点击选择文件夹 -->
+      <Border Grid.Column="2" x:Name="DstCard" Background="{DynamicResource Brush.Surface}"
+              BorderBrush="{DynamicResource Brush.Line}" BorderThickness="1" CornerRadius="8"
+              Padding="16,14" Cursor="Hand" MouseLeftButtonUp="DstCard_Click">
+        <StackPanel>
+          <TextBlock x:Name="DstLbl" Text="目标（点击选择文件夹）" FontSize="11" Foreground="{DynamicResource Brush.Muted}" />
+          <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+            <Border x:Name="DstDrv" Width="26" Height="26" CornerRadius="6" Margin="0,0,8,0"
+                    Background="#FEF3C7">
+              <TextBlock x:Name="DstDrvText" Text="?" FontSize="12" FontWeight="SemiBold" Foreground="#92400E"
+                         HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <TextBlock x:Name="DstPath" Text="未选择" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis" MaxWidth="230" ToolTipService.ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+          </StackPanel>
+          <TextBlock x:Name="DstMeta" Text="" FontSize="12" Foreground="{DynamicResource Brush.Muted}" Margin="0,6,0,0" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+      <TextBlock Text="遇到同名文件" VerticalAlignment="Center" />
+      <ComboBox x:Name="ConflictBox" Width="130" Height="28" Margin="8,0,24,0" VerticalAlignment="Center"
+                SelectedIndex="0" SelectionChanged="Conflict_Changed">
+        <ComboBoxItem Content="覆盖" ToolTip="用新文件替换目标同名文件" />
+        <ComboBoxItem Content="跳过" ToolTip="保留目标已有文件" />
+        <ComboBoxItem Content="自动重命名" ToolTip="追加序号保留两个文件" />
+      </ComboBox>
+      <TextBlock Text="完成后校验 SHA-256" VerticalAlignment="Center" />
+      <ToggleButton x:Name="VerifySwitch" Style="{StaticResource Switch}" IsChecked="True" Margin="8,0,24,0" VerticalAlignment="Center" />
+      <TextBlock Text="移动（校验后删除源）" VerticalAlignment="Center" />
+      <ToggleButton x:Name="MoveSwitch" Style="{StaticResource Switch}" Margin="8,0,0,0" VerticalAlignment="Center" />
+    </StackPanel>
+
+    <TextBlock x:Name="InfoText" Style="{StaticResource T.Caption}" Margin="0,10,0,0" TextWrapping="Wrap" />
+
+    <controls:SegmentBar x:Name="Bar" Height="8" Margin="0,14,0,6" Segments="16"
+                         FillBrush="{DynamicResource Brush.Primary}" TrackBrush="{DynamicResource Brush.Line}" />
+    <Grid>
+      <TextBlock x:Name="ProgressText" Style="{StaticResource T.Caption}" />
+      <TextBlock x:Name="PercentText" Style="{StaticResource T.Caption}" HorizontalAlignment="Right" />
+    </Grid>
+    <TextBlock x:Name="StatusText" Foreground="{DynamicResource Brush.Danger}" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap" />
+
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+      <Button Style="{StaticResource BtnGhost}" Content="关闭" Click="Close_Click" />
+      <Button x:Name="StartBtn" Style="{StaticResource BtnPrimary}" Content="开始传输" Margin="8,0,0,0" Click="Start_Click" />
+    </StackPanel>
+  </StackPanel>
+</Window>
